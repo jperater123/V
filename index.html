@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hi ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .yes {
+      background: #fff;
+      color: #ff4d6d;
+      font-weight: bold;
+    }
+
+    .no {
+      background: rgba(255,255,255,0.3);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hi ....... 💖</h1>
+    <p>
+      You thought I forgot?
+      I was just teasing you. :P
+      <br /><br />
+      <strong>Will you go out with me this Valentine’s Day?</strong>
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClicked()">Yes 💕</button>
+      <button class="no" onclick="noClicked()">No 😢</button>
+    </div>
+  </div>
+
+  <script>
+  function yesClicked() {
+    document.querySelector('.card').innerHTML = `
+      <h1>Okay… important question 😌</h1>
+      <p>Where would you like to go?</p>
+
+      <div class="buttons">
+        <button class="yes" onclick="chooseDate('beach')">🌊 Beach Date</button>
+        <button class="yes" onclick="chooseDate('dinner')">🍽️ Dinner Date</button>
+      </div>
+    `;
+  }
+
+  function chooseDate(type) {
+    let details = '';
+
+    if (type === 'beach') {
+      details = `
+        <div class="receipt">
+          <h2>YEYYY 💙</h2>
+          <p><strong>Date:</strong> Valentine’s Day</p>
+          <p><strong>Plan:</strong> Mini Beach Date 🌊</p>
+          <p><strong>Time:</strong> 6:30 AM</p>
+          <p><strong>Note:</strong> Sunrise, calm waves, and you ✨</p>
+        </div>
+      `;
+    } else {
+      details = `
+        <div class="receipt">
+          <h2>YEYYY 💖</h2>
+          <p><strong>Date:</strong> Valentine’s Day</p>
+          <p><strong>Plan:</strong> Dinner Date 🍽️</p>
+          <p><strong>Time:</strong> 7:00 – 8:00 PM</p>
+          <p><strong>Note:</strong> Good food and better company ✨</p>
+        </div>
+      `;
+    }
+
+    document.querySelector('.card').innerHTML = details;
+  }
+
+  function noClicked() {
+    alert("Nice try 😌 That button doesn’t work.");
+  }
+</script>
+
+
+</body>
+</html>
